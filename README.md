@@ -24,7 +24,9 @@ A lightweight Android home screen countdown widget.
 - **Zero Permissions & Battery Friendly**: Updates at midnight and when your date or timezone changes without running background services or asking for permissions.
 - **Resizable**: Starts at 2×2 and scales cleanly to whatever grid size you prefer.
 
+## Credits
 
+Built and refined with Gemini.
 
 ## License
 
