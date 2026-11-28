@@ -1,4 +1,4 @@
-<a href="releases/latest/download/countdown-widget.apk">
+<a href="https://github.com/tyrooooooo/Countdown-widget/releases/latest/download/countdown-widget.apk">
   <img src="assets/download-apk.svg" alt="Download APK" width="210">
 </a>
 
