@@ -1,3 +1,5 @@
+<img width="1275" height="475" alt="image" src="https://github.com/user-attachments/assets/6c462be8-4a5c-45d2-b323-4fb8b667e6cc" />
+
 # Material You Countdown Widget
 
 An ultra-lightweight, open-source Android home screen countdown widget styled with native **Material You** dynamic wallpaper colors. Built with **zero third-party dependencies** and **zero Android permissions**, producing an R8-minified release APK well under 1 MB (typically ~35–60 KB).
