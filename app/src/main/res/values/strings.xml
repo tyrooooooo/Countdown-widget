@@ -2,15 +2,22 @@
 <resources>
     <string name="app_name">Countdown Widget</string>
     <string name="widget_name">Countdown</string>
-    <string name="widget_description">Minimal Material You countdown to any date</string>
+    <string name="widget_description">Adaptive Material You countdown for every widget size</string>
     <string name="default_title">Countdown</string>
     <string name="widget_unconfigured_title">Tap to set</string>
     <string name="widget_unconfigured_subtitle">Choose a date</string>
-    <string name="today_label">Today!</string>
+    <string name="widget_unconfigured_short">Set</string>
+    <string name="today_label">Today</string>
+    <string name="today_short">Today</string>
 
     <plurals name="days_left">
         <item quantity="one">day left</item>
         <item quantity="other">days left</item>
+    </plurals>
+
+    <plurals name="days_short">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
     </plurals>
 
     <plurals name="days_ago">
@@ -18,14 +25,20 @@
         <item quantity="other">days ago</item>
     </plurals>
 
-    <string name="config_heading">Set Countdown</string>
+    <plurals name="days_ago_short">
+        <item quantity="one">day ago</item>
+        <item quantity="other">days ago</item>
+    </plurals>
+
+    <string name="config_heading">Countdown</string>
     <string name="label_title">Title</string>
-    <string name="hint_title">e.g. Summer Trip</string>
-    <string name="label_target_date">Target Date</string>
+    <string name="hint_title">e.g. Exam day, Summer trip</string>
+    <string name="label_target_date">Target date</string>
+    <string name="preview_chip_format">%1$s · %2$s</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
 
-    <string name="preview_title">Launch Day</string>
+    <string name="preview_title">Launch day</string>
     <string name="preview_days">14</string>
     <string name="preview_unit">days left</string>
     <string name="preview_date">Dec 11, 2026</string>

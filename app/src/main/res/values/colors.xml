@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material 3 fallback palette for Android 8.0-11 (API 26-30) -->
-    <color name="widget_surface">#F3EDF7</color>
-    <color name="widget_surface_input">#E6E0E9</color>
-    <color name="widget_primary">#6750A4</color>
-    <color name="widget_on_primary">#FFFFFF</color>
-    <color name="widget_primary_container">#EADDFF</color>
-    <color name="widget_on_primary_container">#21005D</color>
-    <color name="widget_on_surface">#1D1B20</color>
-    <color name="widget_on_surface_variant">#49454F</color>
+    <!-- Material 3 Vibrant fallback palette (seed #0B57D0) for Android 8.0-11 -->
+    <color name="md_primary">#0B57D0</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#DAE2FF</color>
+    <color name="md_on_primary_container">#0040A1</color>
+    <color name="md_secondary_container">#E1DFFF</color>
+    <color name="md_on_secondary_container">#434465</color>
+    <color name="md_surface_container">#ECEDFB</color>
+    <color name="md_surface_container_high">#E6E7F5</color>
+    <color name="md_surface_container_highest">#E0E2EF</color>
+    <color name="md_on_surface">#181B25</color>
+    <color name="md_on_surface_variant">#434654</color>
+    <color name="md_outline">#737785</color>
+    <color name="md_outline_variant">#C3C6D6</color>
+    <color name="md_ripple_primary">#1F0B57D0</color>
+    <color name="md_ripple_on_primary">#33FFFFFF</color>
+    <!-- Legacy aliases kept for drop-in compatibility; stripped by R8 shrinkResources -->
+    <color name="widget_surface">@color/md_surface_container</color>
+    <color name="widget_surface_input">@color/md_surface_container_highest</color>
+    <color name="widget_primary">@color/md_primary</color>
+    <color name="widget_on_primary">@color/md_on_primary</color>
+    <color name="widget_primary_container">@color/md_primary_container</color>
+    <color name="widget_on_primary_container">@color/md_on_primary_container</color>
+    <color name="widget_on_surface">@color/md_on_surface</color>
+    <color name="widget_on_surface_variant">@color/md_on_surface_variant</color>
 </resources>

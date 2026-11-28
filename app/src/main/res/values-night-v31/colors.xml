@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Native Material You dynamic wallpaper colors (Android 12+ Dark) -->
-    <color name="widget_surface">@android:color/system_neutral1_900</color>
-    <color name="widget_surface_input">@android:color/system_neutral2_800</color>
-    <color name="widget_primary">@android:color/system_accent1_200</color>
-    <color name="widget_on_primary">@android:color/system_accent1_900</color>
-    <color name="widget_primary_container">@android:color/system_accent1_700</color>
-    <color name="widget_on_primary_container">@android:color/system_accent1_100</color>
-    <color name="widget_on_surface">@android:color/system_neutral1_50</color>
-    <color name="widget_on_surface_variant">@android:color/system_neutral2_300</color>
+    <!-- Native Material You dynamic wallpaper color roles (Android 12+ Dark) -->
+    <color name="md_primary">@android:color/system_accent1_200</color>
+    <color name="md_on_primary">@android:color/system_accent1_900</color>
+    <color name="md_primary_container">@android:color/system_accent1_700</color>
+    <color name="md_on_primary_container">@android:color/system_accent1_100</color>
+    <color name="md_secondary_container">@android:color/system_accent2_700</color>
+    <color name="md_on_secondary_container">@android:color/system_accent2_100</color>
+    <color name="md_surface_container">@android:color/system_neutral1_900</color>
+    <color name="md_surface_container_high">@android:color/system_neutral1_800</color>
+    <color name="md_surface_container_highest">@android:color/system_neutral2_800</color>
+    <color name="md_on_surface">@android:color/system_neutral1_50</color>
+    <color name="md_on_surface_variant">@android:color/system_neutral2_300</color>
+    <color name="md_outline">@android:color/system_neutral2_400</color>
+    <color name="md_outline_variant">@android:color/system_neutral2_700</color>
+    <color name="md_ripple_primary">@android:color/system_accent1_700</color>
+    <color name="md_ripple_on_primary">@android:color/system_accent1_400</color>
+    <!-- Legacy aliases kept for drop-in compatibility; stripped by R8 shrinkResources -->
+    <color name="widget_surface">@color/md_surface_container</color>
+    <color name="widget_surface_input">@color/md_surface_container_highest</color>
+    <color name="widget_primary">@color/md_primary</color>
+    <color name="widget_on_primary">@color/md_on_primary</color>
+    <color name="widget_primary_container">@color/md_primary_container</color>
+    <color name="widget_on_primary_container">@color/md_on_primary_container</color>
+    <color name="widget_on_surface">@color/md_on_surface</color>
+    <color name="widget_on_surface_variant">@color/md_on_surface_variant</color>
 </resources>

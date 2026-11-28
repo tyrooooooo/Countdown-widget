@@ -1,22 +1,23 @@
 package com.countdownwidget;
 
 import android.app.Activity;
-import android.app.DatePickerDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.TextView;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
+import java.time.temporal.ChronoUnit;
 
 /**
- * Lightweight popup dialog Activity shown when placing a new widget or tapping an existing one.
- * Lets users enter a title and pick a target date independently per widget instance.
+ * Material 3 popup dialog Activity shown when placing a new widget or tapping an existing one.
+ * Uses an inline 3-column spinner DatePicker with a live countdown preview pill.
  */
 public class CountdownConfigActivity extends Activity {
 
@@ -26,7 +27,8 @@ public class CountdownConfigActivity extends Activity {
     private LocalDate selectedDate;
 
     private EditText titleInput;
-    private TextView dateValueView;
+    private DatePicker datePicker;
+    private TextView previewChip;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +63,8 @@ public class CountdownConfigActivity extends Activity {
         }
 
         titleInput = findViewById(R.id.input_title);
-        dateValueView = findViewById(R.id.input_date);
+        datePicker = findViewById(R.id.date_picker);
+        previewChip = findViewById(R.id.date_preview_chip);
         Button cancelButton = findViewById(R.id.button_cancel);
         Button saveButton = findViewById(R.id.button_save);
 
@@ -78,9 +81,18 @@ public class CountdownConfigActivity extends Activity {
             }
         }
 
-        updateDateLabel();
+        datePicker.init(
+                selectedDate.getYear(),
+                selectedDate.getMonthValue() - 1,
+                selectedDate.getDayOfMonth(),
+                (view, year, monthOfYear, dayOfMonth) -> {
+                    selectedDate = LocalDate.of(year, monthOfYear + 1, dayOfMonth);
+                    updatePreviewChip();
+                }
+        );
 
-        dateValueView.setOnClickListener(v -> showDatePicker());
+        updatePreviewChip();
+
         cancelButton.setOnClickListener(v -> finish());
         saveButton.setOnClickListener(v -> saveAndFinish());
     }
@@ -88,31 +100,41 @@ public class CountdownConfigActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (selectedDate != null) {
-            outState.putString(STATE_DATE, selectedDate.toString());
+        LocalDate current = readPickerDate();
+        outState.putString(STATE_DATE, current.toString());
+    }
+
+    private LocalDate readPickerDate() {
+        if (datePicker == null) {
+            return selectedDate != null ? selectedDate : LocalDate.now().plusDays(1);
         }
-    }
-
-    private void showDatePicker() {
-        DatePickerDialog dialog = new DatePickerDialog(
-                this,
-                (view, year, month, dayOfMonth) -> {
-                    selectedDate = LocalDate.of(year, month + 1, dayOfMonth);
-                    updateDateLabel();
-                },
-                selectedDate.getYear(),
-                selectedDate.getMonthValue() - 1,
-                selectedDate.getDayOfMonth()
+        datePicker.clearFocus();
+        return LocalDate.of(
+                datePicker.getYear(),
+                datePicker.getMonth() + 1,
+                datePicker.getDayOfMonth()
         );
-        dialog.show();
     }
 
-    private void updateDateLabel() {
-        String formatted = selectedDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG));
-        dateValueView.setText(formatted);
+    private void updatePreviewChip() {
+        long diff = ChronoUnit.DAYS.between(LocalDate.now(), selectedDate);
+        String summary;
+        if (diff > 0) {
+            int qty = (int) Math.min(diff, Integer.MAX_VALUE);
+            summary = diff + " " + getResources().getQuantityString(R.plurals.days_left, qty);
+        } else if (diff == 0) {
+            summary = getString(R.string.today_label);
+        } else {
+            long past = Math.abs(diff);
+            int qty = (int) Math.min(past, Integer.MAX_VALUE);
+            summary = past + " " + getResources().getQuantityString(R.plurals.days_ago, qty);
+        }
+        String dateText = selectedDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM));
+        previewChip.setText(getString(R.string.preview_chip_format, summary, dateText));
     }
 
     private void saveAndFinish() {
+        selectedDate = readPickerDate();
         String rawTitle = titleInput.getText().toString().trim();
         String finalTitle = rawTitle.isEmpty() ? getString(R.string.default_title) : rawTitle;
 
