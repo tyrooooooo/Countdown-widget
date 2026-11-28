@@ -43,7 +43,7 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         String action = intent.getAction();
         if (ACTION_MIDNIGHT_REFRESH.equals(action)
                 || Intent.ACTION_DATE_CHANGED.equals(action)
-                || Intent.ACTION_TIME_SET.equals(action)
+                || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
                 || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             refreshAllWidgets(context);
