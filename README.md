@@ -1,4 +1,4 @@
-<img width="1275" height="475" alt="image" src="https://github.com/user-attachments/assets/6c462be8-4a5c-45d2-b323-4fb8b667e6cc" />
+**[Download Latest APK](https://github.com/tyrooooooo/Countdown-widget/releases/latest)**
 
 # Material You Countdown Widget
 
