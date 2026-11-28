@@ -1,4 +1,4 @@
-**[Download Latest APK (31.2 KB)](https://github.com/tyrooooooo/Countdown-widget/releases/latest/download/app-release.apk)**
+**[Download Latest APK (31.2 KB)](https://github.com/tyrooooooo/Countdown-widget/releases/latest/download/countdown-widget.apk)**
 
 # Material You Countdown Widget
 
