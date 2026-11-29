@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -23,18 +24,19 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Responsive Material You AppWidgetProvider that adapts cleanly across every
- * launcher grid shape: 1x1, 2x1, 3x1/4x1, 1x2, 2x2, and 3x2/4x2+.
+ * Responsive Material You AppWidgetProvider supporting 5 M3 shapes (Rounded, Pill,
+ * Leaf, Clover, Scallop) across every launcher grid size from 1x1 to 4x2+.
  */
 public class CountdownWidgetProvider extends AppWidgetProvider {
 
     static final String ACTION_MIDNIGHT_REFRESH = "com.countdownwidget.ACTION_MIDNIGHT_REFRESH";
     private static final int MIDNIGHT_ALARM_REQUEST_CODE = 10001;
 
-    // Responsive width/height breakpoints in dp
+    // Conservative breakpoints (dp) matching each layout's intrinsic minimum size so
+    // text and pills never clip or vanish during resizing.
     private static final float WIDTH_MEDIUM_DP = 110f;
-    private static final float WIDTH_WIDE_DP = 205f;
-    private static final float HEIGHT_TALL_DP = 110f;
+    private static final float WIDTH_WIDE_DP = 195f;
+    private static final float HEIGHT_TALL_DP = 125f;
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -95,43 +97,43 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
 
     static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
         DisplayData data = buildDisplayData(context, appWidgetId);
+        String shape = WidgetPrefs.getShape(context, appWidgetId);
         PendingIntent clickIntent = createConfigPendingIntent(context, appWidgetId);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Android 12+: Provide all 6 responsive layouts so the launcher switches
-            // smoothly in real time as the user drags the resize handles.
+            // Android 12+: Supply all 6 size buckets so the launcher switches smoothly
+            // in real time as the user drags resize handles.
             Map<SizeF, RemoteViews> sizeMapping = new LinkedHashMap<>();
             sizeMapping.put(
                     new SizeF(40f, 40f),
-                    bindLayout(context, R.layout.widget_countdown_tiny, data, clickIntent, true, false)
+                    bindLayout(context, R.layout.widget_countdown_tiny, data, shape, clickIntent, true, false, false)
             );
             sizeMapping.put(
                     new SizeF(WIDTH_MEDIUM_DP, 40f),
-                    bindLayout(context, R.layout.widget_countdown_compact_wide, data, clickIntent, true, true)
+                    bindLayout(context, R.layout.widget_countdown_compact_wide, data, shape, clickIntent, true, true, true)
             );
             sizeMapping.put(
                     new SizeF(WIDTH_WIDE_DP, 40f),
-                    bindLayout(context, R.layout.widget_countdown_wide, data, clickIntent, false, true)
+                    bindLayout(context, R.layout.widget_countdown_wide, data, shape, clickIntent, false, true, true)
             );
             sizeMapping.put(
                     new SizeF(40f, HEIGHT_TALL_DP),
-                    bindLayout(context, R.layout.widget_countdown_tall, data, clickIntent, true, true)
+                    bindLayout(context, R.layout.widget_countdown_tall, data, shape, clickIntent, true, true, false)
             );
             sizeMapping.put(
                     new SizeF(WIDTH_MEDIUM_DP, HEIGHT_TALL_DP),
-                    bindLayout(context, R.layout.widget_countdown_square, data, clickIntent, false, true)
+                    bindLayout(context, R.layout.widget_countdown_square, data, shape, clickIntent, false, true, false)
             );
             sizeMapping.put(
                     new SizeF(WIDTH_WIDE_DP, HEIGHT_TALL_DP),
-                    bindLayout(context, R.layout.widget_countdown_large, data, clickIntent, false, true)
+                    bindLayout(context, R.layout.widget_countdown_large, data, shape, clickIntent, false, true, false)
             );
             appWidgetManager.updateAppWidget(appWidgetId, new RemoteViews(sizeMapping));
         } else {
-            // Android 8.0-11 fallback using reported widget bounds
             Bundle options = appWidgetManager.getAppWidgetOptions(appWidgetId);
             int minW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 130);
             int minH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 130);
-            RemoteViews views = buildLegacyResponsiveViews(context, minW, minH, data, clickIntent);
+            RemoteViews views = buildLegacyResponsiveViews(context, minW, minH, data, shape, clickIntent);
             appWidgetManager.updateAppWidget(appWidgetId, views);
         }
     }
@@ -141,23 +143,24 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
             int widthDp,
             int heightDp,
             DisplayData data,
+            String shape,
             PendingIntent clickIntent
     ) {
         if (heightDp < HEIGHT_TALL_DP) {
             if (widthDp < WIDTH_MEDIUM_DP) {
-                return bindLayout(context, R.layout.widget_countdown_tiny, data, clickIntent, true, false);
+                return bindLayout(context, R.layout.widget_countdown_tiny, data, shape, clickIntent, true, false, false);
             } else if (widthDp < WIDTH_WIDE_DP) {
-                return bindLayout(context, R.layout.widget_countdown_compact_wide, data, clickIntent, true, true);
+                return bindLayout(context, R.layout.widget_countdown_compact_wide, data, shape, clickIntent, true, true, true);
             } else {
-                return bindLayout(context, R.layout.widget_countdown_wide, data, clickIntent, false, true);
+                return bindLayout(context, R.layout.widget_countdown_wide, data, shape, clickIntent, false, true, true);
             }
         } else {
             if (widthDp < WIDTH_MEDIUM_DP) {
-                return bindLayout(context, R.layout.widget_countdown_tall, data, clickIntent, true, true);
+                return bindLayout(context, R.layout.widget_countdown_tall, data, shape, clickIntent, true, true, false);
             } else if (widthDp < WIDTH_WIDE_DP) {
-                return bindLayout(context, R.layout.widget_countdown_square, data, clickIntent, false, true);
+                return bindLayout(context, R.layout.widget_countdown_square, data, shape, clickIntent, false, true, false);
             } else {
-                return bindLayout(context, R.layout.widget_countdown_large, data, clickIntent, false, true);
+                return bindLayout(context, R.layout.widget_countdown_large, data, shape, clickIntent, false, true, false);
             }
         }
     }
@@ -166,11 +169,26 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
             Context context,
             int layoutResId,
             DisplayData data,
+            String shape,
             PendingIntent clickIntent,
             boolean useShortUnit,
-            boolean hasDateView
+            boolean hasDateView,
+            boolean isHorizontalStrip
     ) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutResId);
+        views.setInt(R.id.widget_root, "setBackgroundResource", resolveShapeBackground(shape));
+
+        // Apply shape-aware safe padding so content stays cleanly inside curved/scalloped edges
+        if (WidgetPrefs.SHAPE_PILL.equals(shape) && isHorizontalStrip) {
+            int padH = dpToPx(context, 18);
+            int padV = dpToPx(context, 6);
+            views.setViewPadding(R.id.widget_root, padH, padV, padH, padV);
+        } else if ((WidgetPrefs.SHAPE_CLOVER.equals(shape) || WidgetPrefs.SHAPE_SCALLOP.equals(shape))
+                && layoutResId == R.layout.widget_countdown_square) {
+            int pad = dpToPx(context, 16);
+            views.setViewPadding(R.id.widget_root, pad, pad, pad, pad);
+        }
+
         views.setTextViewText(R.id.widget_title, data.title);
         views.setTextViewText(R.id.widget_days, data.daysText);
         views.setTextViewText(R.id.widget_unit, useShortUnit ? data.shortUnitText : data.unitText);
@@ -186,6 +204,27 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
 
         views.setOnClickPendingIntent(R.id.widget_root, clickIntent);
         return views;
+    }
+
+    static int resolveShapeBackground(String shape) {
+        if (WidgetPrefs.SHAPE_PILL.equals(shape)) {
+            return R.drawable.widget_bg_pill;
+        } else if (WidgetPrefs.SHAPE_LEAF.equals(shape)) {
+            return R.drawable.widget_bg_leaf;
+        } else if (WidgetPrefs.SHAPE_CLOVER.equals(shape)) {
+            return R.drawable.widget_bg_clover;
+        } else if (WidgetPrefs.SHAPE_SCALLOP.equals(shape)) {
+            return R.drawable.widget_bg_scallop;
+        }
+        return R.drawable.widget_background;
+    }
+
+    private static int dpToPx(Context context, int dp) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                dp,
+                context.getResources().getDisplayMetrics()
+        ));
     }
 
     private static PendingIntent createConfigPendingIntent(Context context, int appWidgetId) {
@@ -266,7 +305,6 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
                 .toInstant()
                 .toEpochMilli();
 
-        // Inexact alarm requires zero special permissions on Android 12+ and preserves battery.
         alarmManager.set(AlarmManager.RTC, nextMidnightMillis, getMidnightPendingIntent(context));
     }
 

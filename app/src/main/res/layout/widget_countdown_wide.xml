@@ -8,8 +8,8 @@
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="18dp"
-    android:paddingVertical="10dp">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="6dp">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -25,10 +25,11 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/widget_unconfigured_title"
             android:textColor="@color/md_on_surface"
-            android:textSize="16sp" />
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/widget_date"
@@ -37,9 +38,10 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:fontFamily="sans-serif"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/md_on_surface_variant"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -49,7 +51,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="14dp"
-        android:paddingVertical="8dp">
+        android:paddingVertical="6dp">
 
         <TextView
             android:id="@+id/widget_days"
@@ -60,7 +62,7 @@
             android:maxLines="1"
             android:text="—"
             android:textColor="@color/md_on_primary_container"
-            android:textSize="24sp" />
+            android:textSize="22sp" />
 
         <TextView
             android:id="@+id/widget_unit"
@@ -68,6 +70,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/widget_unconfigured_subtitle"
             android:textColor="@color/md_on_primary_container"

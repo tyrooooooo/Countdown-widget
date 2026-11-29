@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.DatePicker;
@@ -17,24 +18,31 @@ import java.time.temporal.ChronoUnit;
 
 /**
  * Material 3 popup dialog Activity shown when placing a new widget or tapping an existing one.
- * Uses an inline 3-column spinner DatePicker with a live countdown preview pill.
+ * Lets users set a title, choose among 5 Material 3 widget shapes, and spin a target date.
  */
 public class CountdownConfigActivity extends Activity {
 
     private static final String STATE_DATE = "state_selected_date";
+    private static final String STATE_SHAPE = "state_selected_shape";
 
     private int appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
     private LocalDate selectedDate;
+    private String selectedShape = WidgetPrefs.SHAPE_ROUNDED;
 
     private EditText titleInput;
     private DatePicker datePicker;
     private TextView previewChip;
 
+    private View shapeRoundedBtn;
+    private View shapePillBtn;
+    private View shapeLeafBtn;
+    private View shapeCloverBtn;
+    private View shapeScallopBtn;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Default to CANCELED so backing out while placing a new widget cancels placement cleanly.
         setResult(RESULT_CANCELED);
 
         Intent intent = getIntent();
@@ -65,14 +73,25 @@ public class CountdownConfigActivity extends Activity {
         titleInput = findViewById(R.id.input_title);
         datePicker = findViewById(R.id.date_picker);
         previewChip = findViewById(R.id.date_preview_chip);
+        shapeRoundedBtn = findViewById(R.id.shape_rounded);
+        shapePillBtn = findViewById(R.id.shape_pill);
+        shapeLeafBtn = findViewById(R.id.shape_leaf);
+        shapeCloverBtn = findViewById(R.id.shape_clover);
+        shapeScallopBtn = findViewById(R.id.shape_scallop);
         Button cancelButton = findViewById(R.id.button_cancel);
         Button saveButton = findViewById(R.id.button_save);
 
-        if (savedInstanceState != null && savedInstanceState.containsKey(STATE_DATE)) {
-            selectedDate = LocalDate.parse(savedInstanceState.getString(STATE_DATE));
+        if (savedInstanceState != null) {
+            if (savedInstanceState.containsKey(STATE_DATE)) {
+                selectedDate = LocalDate.parse(savedInstanceState.getString(STATE_DATE));
+            }
+            if (savedInstanceState.containsKey(STATE_SHAPE)) {
+                selectedShape = savedInstanceState.getString(STATE_SHAPE, WidgetPrefs.SHAPE_ROUNDED);
+            }
         } else {
             LocalDate existingDate = WidgetPrefs.getTargetDate(this, appWidgetId);
             selectedDate = (existingDate != null) ? existingDate : LocalDate.now().plusDays(1);
+            selectedShape = WidgetPrefs.getShape(this, appWidgetId);
 
             String existingTitle = WidgetPrefs.getTitle(this, appWidgetId);
             if (existingTitle != null) {
@@ -80,6 +99,17 @@ public class CountdownConfigActivity extends Activity {
                 titleInput.setSelection(existingTitle.length());
             }
         }
+
+        if (selectedDate == null) {
+            selectedDate = LocalDate.now().plusDays(1);
+        }
+
+        bindShapeSelector(shapeRoundedBtn, WidgetPrefs.SHAPE_ROUNDED);
+        bindShapeSelector(shapePillBtn, WidgetPrefs.SHAPE_PILL);
+        bindShapeSelector(shapeLeafBtn, WidgetPrefs.SHAPE_LEAF);
+        bindShapeSelector(shapeCloverBtn, WidgetPrefs.SHAPE_CLOVER);
+        bindShapeSelector(shapeScallopBtn, WidgetPrefs.SHAPE_SCALLOP);
+        updateShapeSelectionUI();
 
         datePicker.init(
                 selectedDate.getYear(),
@@ -100,8 +130,23 @@ public class CountdownConfigActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        LocalDate current = readPickerDate();
-        outState.putString(STATE_DATE, current.toString());
+        outState.putString(STATE_DATE, readPickerDate().toString());
+        outState.putString(STATE_SHAPE, selectedShape);
+    }
+
+    private void bindShapeSelector(View button, String shapeKey) {
+        button.setOnClickListener(v -> {
+            selectedShape = shapeKey;
+            updateShapeSelectionUI();
+        });
+    }
+
+    private void updateShapeSelectionUI() {
+        shapeRoundedBtn.setSelected(WidgetPrefs.SHAPE_ROUNDED.equals(selectedShape));
+        shapePillBtn.setSelected(WidgetPrefs.SHAPE_PILL.equals(selectedShape));
+        shapeLeafBtn.setSelected(WidgetPrefs.SHAPE_LEAF.equals(selectedShape));
+        shapeCloverBtn.setSelected(WidgetPrefs.SHAPE_CLOVER.equals(selectedShape));
+        shapeScallopBtn.setSelected(WidgetPrefs.SHAPE_SCALLOP.equals(selectedShape));
     }
 
     private LocalDate readPickerDate() {
@@ -138,7 +183,7 @@ public class CountdownConfigActivity extends Activity {
         String rawTitle = titleInput.getText().toString().trim();
         String finalTitle = rawTitle.isEmpty() ? getString(R.string.default_title) : rawTitle;
 
-        WidgetPrefs.save(this, appWidgetId, finalTitle, selectedDate);
+        WidgetPrefs.save(this, appWidgetId, finalTitle, selectedDate, selectedShape);
 
         AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(this);
         CountdownWidgetProvider.updateWidget(this, appWidgetManager, appWidgetId);

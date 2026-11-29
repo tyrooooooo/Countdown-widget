@@ -4,17 +4,18 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="14dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
         android:maxLines="2"
         android:text="@string/preview_title"
         android:textColor="@color/md_on_surface"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,17 +32,18 @@
             android:maxLines="1"
             android:text="@string/preview_days"
             android:textColor="@color/md_primary"
-            android:textSize="42sp" />
+            android:textSize="36sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/preview_unit"
             android:textColor="@color/md_on_surface_variant"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
@@ -49,6 +51,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/widget_badge_background"
         android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
         android:maxLines="1"
         android:paddingHorizontal="10dp"
         android:paddingVertical="4dp"

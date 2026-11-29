@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Countdown Widget</string>
     <string name="widget_name">Countdown</string>
-    <string name="widget_description">Adaptive Material You countdown for every widget size</string>
+    <string name="widget_description">Adaptive Material You countdown with selectable M3 shapes</string>
     <string name="default_title">Countdown</string>
     <string name="widget_unconfigured_title">Tap to set</string>
     <string name="widget_unconfigured_subtitle">Choose a date</string>
@@ -33,6 +33,12 @@
     <string name="config_heading">Countdown</string>
     <string name="label_title">Title</string>
     <string name="hint_title">e.g. Exam day, Summer trip</string>
+    <string name="label_shape">Widget shape</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_pill">Pill</string>
+    <string name="shape_leaf">Leaf</string>
+    <string name="shape_clover">Clover</string>
+    <string name="shape_scallop">Scallop</string>
     <string name="label_target_date">Target date</string>
     <string name="preview_chip_format">%1$s · %2$s</string>
     <string name="action_cancel">Cancel</string>
